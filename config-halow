@@ -1,0 +1,16 @@
+IMG_NAME=raspios-trixie-arm64-halow
+PI_GEN_RELEASE='Raspberry Pi HaLow'
+RELEASE=trixie
+LOCALE_DEFAULT='en_US.UTF-8'
+TARGET_HOSTNAME=halow-pi
+KEYBOARD_KEYMAP='us'
+KEYBOARD_LAYOUT='English (US)'
+TIMEZONE_DEFAULT='America/Kentucky/Louisville'
+FIRST_USER_NAME=halow-user
+FIRST_USER_PASS=password
+PASSWORDLESS_SUDO=1
+WPA_COUNTRY=US
+ENABLE_SSH=1
+STAGE_LIST='stage0 stage1 stage2 stage2-kernel stage2-halow'
+DEPLOY_COMPRESSION=none
+

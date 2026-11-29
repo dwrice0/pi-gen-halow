@@ -1,0 +1,11 @@
+git
+build-essential
+pkg-config
+libssl-dev
+libnl-3-dev
+libnl-genl-3-dev
+libnl-route-3-dev
+libdbus-1-dev
+ca-certificates
+hostapd
+wpasupplicant
