@@ -72,8 +72,11 @@ make install BINDIR=/usr/sbin
 rm -rf /tmp/hostap-build /tmp/S1G-support.patch
 systemctl unmask hostapd
 systemctl disable hostapd
+systemctl disable wpa_supplicant@halow0.service || true
+systemctl enable systemd-networkd
 EOF
 
+#Install AP related items
 install -d -m 755 "${ROOTFS_DIR}/etc/NetworkManager/conf.d"
 install -m 644 files/99-unmanaged-halow.conf "${ROOTFS_DIR}/etc/NetworkManager/conf.d/99-unmanaged-halow.conf"
 
@@ -83,3 +86,10 @@ install -m 600 files/hostapd.conf "${ROOTFS_DIR}/etc/hostapd/hostapd.conf"
 install -d -m 755 "${ROOTFS_DIR}/etc/systemd/network"
 install -m 644 files/10-halow0.link "${ROOTFS_DIR}/etc/systemd/network/10-halow0.link"
 
+#Install STA related items
+install -d -m 755 "${ROOTFS_DIR}/etc/systemd/network"
+install -m 644 files/10-halow0.link "${ROOTFS_DIR}/etc/systemd/network/10-halow0.link"
+install -m 644 files/20-halow0-client.network "${ROOTFS_DIR}/etc/systemd/network/20-halow0-client.network"
+
+install -d -m 755 "${ROOTFS_DIR}/etc/wpa_supplicant"
+install -m 600 files/wpa_supplicant-halow0.conf "${ROOTFS_DIR}/etc/wpa_supplicant/wpa_supplicant-halow0.conf"

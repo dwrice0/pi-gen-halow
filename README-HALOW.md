@@ -36,3 +36,29 @@ configured, `build.sh` will source the file `config` in the current working
 directory and build stage0 through stage2-halow which yields a minimal
 Raspberry Pi OS with mm81x enabled, ssh enabled and halow-user / password as
 the initial user.
+
+## Usage
+
+On first boot, neither AP nor STA mode is enabled by default.  However, there
+are sample hostapd.conf and wpa_supplicant.conf files that can be customized
+located at:
+
+```
+/etc/hostapd/hostapd.conf
+/etc/wpa_supplicant/wpa_supplicant-halow0.conf
+```
+Once edited, enable AP or STA mode using the following:
+
+ * AP Mode
+
+   ```
+   sudo systemctl stop wpa_supplicant@halow0
+   sudo systemctl start hostapd
+   ```
+
+ * STA Mode
+
+   ```
+   sudo systemctl stop hostapd
+   sudo systemctl start wpa_supplicant@halow0
+   ```

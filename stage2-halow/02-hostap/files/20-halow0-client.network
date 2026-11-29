@@ -1,0 +1,6 @@
+[Match]
+Name=halow0
+WLANInterfaceType=station
+
+[Network]
+DHCP=yes
